@@ -1,8 +1,14 @@
 import unittest
 
-from eval_gate.stats import (alpha_to_z, ci_width, mde_from_variance, overlap_rate,
-                             paired_bootstrap_delta, paired_delta_ci,
-                             wilson_interval)
+from eval_gate.stats import (
+    alpha_to_z,
+    ci_width,
+    mde_from_variance,
+    overlap_rate,
+    paired_bootstrap_delta,
+    paired_delta_ci,
+    wilson_interval,
+)
 
 
 class WilsonTests(unittest.TestCase):

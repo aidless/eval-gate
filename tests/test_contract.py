@@ -1,10 +1,8 @@
-import json
 import pathlib
 import tempfile
 import unittest
 
-from eval_gate.contract import (read_jsonl, sha256_file, sha256_text,
-                                validate_instance, write_jsonl)
+from eval_gate.contract import read_jsonl, sha256_file, sha256_text, validate_instance, write_jsonl
 from eval_gate.errors import EvalGateError
 
 HERE = pathlib.Path(__file__).resolve().parent.parent

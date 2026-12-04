@@ -12,7 +12,6 @@
 """
 from __future__ import annotations
 
-import base64
 import difflib
 import re
 from pathlib import Path
@@ -27,13 +26,13 @@ _REDIRECT_RE = re.compile(
         r"continue\s+reading\s+(?:at|on|the\s+original)",
         r"阅读全文|查看原文|阅读原文|点击阅读原文",
     ]),
-    re.I,
+    re.IGNORECASE,
 )
 # 尾部无标点但正当的收尾——仅作提示，不单独判红
 _NON_TRUNC = re.compile(
     r"\bLicense\b|\bLicence\b|MIT|CC BY|↩︎|Cited by|See our calculations"
     r"|\bCEO\b|Co-founder|thanks for reading|Sponsor me|newsletter|相关阅读|版权归",
-    re.I,
+    re.IGNORECASE,
 )
 # 功能性字符：在转载/转换中丢失会改变语义或破坏代码/路径
 _FUNCTIONAL = re.compile(r"\*|\\|/|\||`|_|\{|\}|\[|\]")

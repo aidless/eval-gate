@@ -25,8 +25,7 @@ import json
 from typing import Any
 
 from .errors import EvalGateError
-from .stats import (alpha_to_z, ci_width, overlap_rate, paired_delta_ci,
-                    wilson_interval)
+from .stats import alpha_to_z, ci_width, overlap_rate, paired_delta_ci, wilson_interval
 
 VERDICT_ORDER = {"PASS": 0, "REVIEW": 1, "FAIL": 2, "INCOMPLETE": 3, "BLOCK": 4}
 SEVERITY = {

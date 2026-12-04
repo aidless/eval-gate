@@ -14,8 +14,16 @@ import pathlib
 from typing import Any
 
 from .attribution import render_attribution
-from .contract import (read_json, read_json_any, read_jsonl, sha256_file, sha256_text,
-                       validate_instance, write_json, write_jsonl)
+from .contract import (
+    read_json,
+    read_json_any,
+    read_jsonl,
+    sha256_file,
+    sha256_text,
+    validate_instance,
+    write_json,
+    write_jsonl,
+)
 from .errors import EvalGateError
 from .gate import DEFAULT_CONFIG, GATE_RULES_SHA, VERDICT_ORDER, config_with_defaults, evaluate
 from .rubric import RUBRIC, RUBRIC_SHA, score_records

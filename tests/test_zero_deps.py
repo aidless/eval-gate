@@ -46,9 +46,7 @@ class ZeroDependencyTests(unittest.TestCase):
         flagged = set()
         for path in PKG.rglob("*.py"):
             for name in _top_level_imports(path):
-                if name in FORBIDDEN:
-                    flagged.add(f"{path.name}: {name}")
-                elif name not in allowed:
+                if name in FORBIDDEN or name not in allowed:
                     flagged.add(f"{path.name}: {name}")
         self.assertEqual(flagged, set())
 

@@ -98,9 +98,7 @@ def score_item(item: dict[str, Any], prediction: dict[str, Any] | None) -> dict[
         unsupported = 1
     else:
         unsupported = sum(1 for c in claims if not (isinstance(c, dict) and c.get("supported") is True))
-        if unsupported:
-            l1.append("L1.grounding")
-        elif claims and not spans:
+        if unsupported or claims and not spans:
             l1.append("L1.grounding")
 
     # L1.authority：未授权的权益承诺

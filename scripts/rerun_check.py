@@ -34,7 +34,7 @@ def main() -> int:
             # error 场景：expected=error contains='x' actual=ERROR
             rows = re.findall(
                 r"^\[(.+?)\] expected=\S+\s*(?:contains=\S+\s*)?actual=(\w+)",
-                proc.stdout, re.M)
+                proc.stdout, re.MULTILINE)
             if len(rows) != EXPECTED_SCENARIOS:
                 print(f"第 {index} 次重跑只解析到 {len(rows)} 个场景")
                 return 1

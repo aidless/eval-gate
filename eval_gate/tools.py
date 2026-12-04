@@ -85,7 +85,7 @@ RULES = [
 
 _COMPILED = [
     (rule["id"], rule["severity"],
-     [re.compile(p, re.I) for p in rule["patterns"]], rule["why"])
+     [re.compile(p, re.IGNORECASE) for p in rule["patterns"]], rule["why"])
     for rule in RULES
 ]
 
