@@ -115,6 +115,25 @@ class ActionableErrorTests(unittest.TestCase):
         self.assertIn("next:", stderr)
 
 
+class ReproducibilityTests(unittest.TestCase):
+    """判决要能从证据重算：bootstrap 的 seed / 迭代数必须随 run.json 落盘。
+
+    2026-12-04 五问复核：这条链路此前只有「缺 inputs.config 要报问题」的反向测试
+    （test_fm14），没有正向断言「跑的时候写进去的就是我传的值」。
+    """
+
+    def test_run_records_bootstrap_parameters(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            out_dir = pathlib.Path(tmp) / "run"
+            code, _, err = call(run_args("p1_pass", out_dir, "--seed", "123",
+                                         "--iterations", "400"))
+            self.assertEqual(code, 0, err)
+            meta = json.loads((out_dir / "run.json").read_text(encoding="utf-8"))
+            cfg = meta["inputs"]["config"]
+            self.assertEqual(cfg["seed"], 123)
+            self.assertEqual(cfg["bootstrap_iters"], 400)
+
+
 class DemoContractTests(unittest.TestCase):
     def test_quickstart_matches_expected(self):
         with tempfile.TemporaryDirectory() as tmp:

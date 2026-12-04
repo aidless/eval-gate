@@ -42,7 +42,13 @@
 ## 第 5 条：打磨
 
 1. `ruff` 剩 15 条：多为 `SIM102/FLY002/RUF059` 一类可读性项，**裁决：保留**（会自动修复的已修），逐条加 `noqa` 理由属低优先。→ 待办。
-2. `demo` 的 bootstrap 迭代数未在输出里显示：判据不可复算（同一命令两次跑结果可能不同）。证据：`demo` 只打印判决，不打印采样参数。改法：把 `n_iter/seed` 写进 `run.json`。→ 待办（高优先，属“证据优先”铁律）。
+2. ~~`demo` 的 bootstrap 参数不可复算~~ —— **撤销（同日复核）**：`run.json` 的
+   `inputs.config` 本就带 `seed`/`bootstrap_iters`，`verify` 读它重算
+   （`eval_gate/runner.py:285-288`，缺字段会报 `run.json 缺少 inputs.config`）；
+   `delta_stats` 里也有 `iterations`/`seed`。真正缺的只是一条正向契约测试：
+   新增 `tests/test_cli.py::ReproducibilityTests::test_run_records_bootstrap_parameters`
+   （跑时传 `--seed 123 --iterations 400`，断言落盘的正是这两个值；删掉 `"config": cfg`
+   即红）。这条待办关闭。
 3. CI 6 个 workflow 齐备，已闭合。
 
 ## 待办 / 未做
