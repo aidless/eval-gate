@@ -33,6 +33,10 @@ def wilson_interval(passes: int, n: int, z: float = Z_95) -> tuple[float, float]
     """95% Wilson 区间。n<=0 时返回 (0, 1)：fail-closed，不假装有信息。"""
     if n <= 0:
         return (0.0, 1.0)
+    # passes 越界时 p 会出 [0,1]，p*(1-p) 变负数 → 只在 math.sqrt 处报
+    # 「math domain error」，离现场很远（2026-12-04 五问第 3 条实测）。
+    if passes < 0 or passes > n:
+        raise ValueError(f"wilson_interval: passes={passes} 超出 [0, n={n}]")
     p = passes / n
     denom = 1.0 + z * z / n
     centre = (p + z * z / (2 * n)) / denom

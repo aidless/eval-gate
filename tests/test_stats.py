@@ -15,6 +15,13 @@ class WilsonTests(unittest.TestCase):
     def test_empty_sample_is_conservative(self):
         self.assertEqual(wilson_interval(0, 0), (0.0, 1.0))
 
+    def test_impossible_counts_raise_with_clear_message(self):
+        # 修前 passes=11/n=10 只在 math.sqrt 处报「math domain error」。
+        with self.assertRaisesRegex(ValueError, r"passes=11 超出"):
+            wilson_interval(11, 10)
+        with self.assertRaisesRegex(ValueError, r"passes=-1 超出"):
+            wilson_interval(-1, 10)
+
     def test_interval_contains_point(self):
         low, high = wilson_interval(387, 480)
         self.assertLess(low, 387 / 480)
