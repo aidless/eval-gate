@@ -62,8 +62,8 @@ def _percentile(sorted_values: list[float], q: float) -> float:
     if len(sorted_values) == 1:
         return sorted_values[0]
     pos = (len(sorted_values) - 1) * q
-    lo = int(math.floor(pos))
-    hi = int(math.ceil(pos))
+    lo = math.floor(pos)
+    hi = math.ceil(pos)
     if lo == hi:
         return sorted_values[lo]
     return sorted_values[lo] * (hi - pos) + sorted_values[hi] * (pos - lo)

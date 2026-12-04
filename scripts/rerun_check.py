@@ -23,7 +23,7 @@ def main() -> int:
             proc = subprocess.run(
                 [sys.executable, "-m", "eval_gate.cli", "demo",
                  "--fixtures", str(ROOT / "eval_gate" / "demo_data"), "--out", str(out),
-                 "--iterations", "10000"],
+                 "--iterations", "10000"], check=False,
                 cwd=ROOT, capture_output=True, text=True)
             if proc.returncode != 0:
                 print(proc.stdout)

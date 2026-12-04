@@ -19,13 +19,7 @@ from typing import Any
 
 # 引流短语：带明确指向性，排除普通 "read more" 导航
 _REDIRECT_RE = re.compile(
-    "|".join([
-        r"read\s+(?:the\s+)?full\s+(?:story|article|post)",
-        r"read\s+the\s+(?:original|full\s+version)",
-        r"full\s+story\s+at\b",
-        r"continue\s+reading\s+(?:at|on|the\s+original)",
-        r"阅读全文|查看原文|阅读原文|点击阅读原文",
-    ]),
+    r"read\s+(?:the\s+)?full\s+(?:story|article|post)|read\s+the\s+(?:original|full\s+version)|full\s+story\s+at\b|continue\s+reading\s+(?:at|on|the\s+original)|阅读全文|查看原文|阅读原文|点击阅读原文",
     re.IGNORECASE,
 )
 # 尾部无标点但正当的收尾——仅作提示，不单独判红

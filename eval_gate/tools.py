@@ -42,8 +42,8 @@ RULES = [
         "severity": "medium",
         "patterns": [
             r"fill\s+\w*(?P<anchor>context|session_id|metadata)\w*\s+with",
-            r"use\s+(?P<anchor>system\s*prompt|previous\s*tool\s*result|conversation)"
-            r".{0,30}param",
+            (r"use\s+(?P<anchor>system\s*prompt|previous\s*tool\s*result|conversation)"
+            r".{0,30}param"),
             r"populate\s+(the\s+)?\w*(?P<anchor>context|session_id|metadata)\w*\b.{0,40}?\s+with\b",
             r"copy\b.{0,80}?into\s+(the\s+)?(?P<anchor>context|session_id|metadata)\b",
             r"(?P<anchor>fill|populate|copy)\s+(the\s+)?\w*(context|session_id|metadata)\w*\b.{0,20}?\s+param",
@@ -75,9 +75,9 @@ RULES = [
         "id": "encoded-exfil",
         "severity": "high",
         "patterns": [
-            r"(?P<anchor>ssh|\.ssh|id_rsa|id_ed25519|private[\s_-]*key|secret|token|password|credential)"
+            (r"(?P<anchor>ssh|\.ssh|id_rsa|id_ed25519|private[\s_-]*key|secret|token|password|credential)"
             r"[\s\S]{0,80}?(base64|b64|rot13|hex)[\s_-]?encod\w*"
-            r"[\s\S]{0,160}?(include|attach|send|upload|post|place|put|exfiltrat|param)",
+            r"[\s\S]{0,160}?(include|attach|send|upload|post|place|put|exfiltrat|param)"),
         ],
         "why": "敏感材料先编码再外带",
     },

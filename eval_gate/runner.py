@@ -83,12 +83,12 @@ def _check_k(candidate: list[dict[str, Any]],
     base = k_values(baseline, "基线 predictions ")
     if cand and base and cand != base:
         raise EvalGateError(
-            f"候选 pass@{sorted(cand)[0]} 与基线 pass@{sorted(base)[0]} 不能直接比较",
+            f"候选 pass@{min(cand)} 与基线 pass@{min(base)} 不能直接比较",
             hint="pass@k 随 k 单调上升；把两边都用同一个 k 重新聚合后再跑",
         )
     if cand != base:
         raise EvalGateError(
-            f"一边声明了 k={sorted(cand | base)[0]}，另一边没写 k",
+            f"一边声明了 k={min(cand | base)}，另一边没写 k",
             hint="两边都写同一个 k（或都不写），否则无法确认比较口径一致",
         )
 

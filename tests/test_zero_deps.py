@@ -55,7 +55,7 @@ class ZeroDependencyTests(unittest.TestCase):
         result = subprocess.run(
             [sys.executable, "-S", "-c",
              "import eval_gate.cli, eval_gate.runner, eval_gate.stats; print('ok')"],
-            cwd=str(HERE), capture_output=True, text=True, timeout=60)
+            cwd=str(HERE), capture_output=True, text=True, timeout=60, check=False)
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertIn("ok", result.stdout)
 

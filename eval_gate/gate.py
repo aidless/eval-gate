@@ -299,8 +299,8 @@ def evaluate(
         verdict = "REVIEW"
 
     # 证据缺失不得把既有更重结论降级（agent-reliability R10 的同一条不变量）
-    if prior_verdict in VERDICT_ORDER and missing:
-        if VERDICT_ORDER[prior_verdict] > VERDICT_ORDER[verdict]:
+    if (prior_verdict in VERDICT_ORDER and missing
+            and VERDICT_ORDER[prior_verdict] > VERDICT_ORDER[verdict]):
             verdict = prior_verdict
             gates.append({
                 "id": "G9-no-downgrade",

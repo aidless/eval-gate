@@ -243,7 +243,7 @@ def _run_demo(fixtures: pathlib.Path, out_root: pathlib.Path, iterations: int,
 
 def cmd_demo(args: argparse.Namespace) -> int:
     fixtures = pathlib.Path(args.fixtures).resolve() if args.fixtures else _bundled_fixtures()
-    ok, rows = _run_demo(fixtures, pathlib.Path(args.out).resolve(), args.iterations)
+    ok, _rows = _run_demo(fixtures, pathlib.Path(args.out).resolve(), args.iterations)
     print("\n每个场景的判决与证据都在 --out 目录：run.json / verdict.json / attribution.md")
     return 0 if ok else 1
 
