@@ -13,6 +13,7 @@ import json
 import pathlib
 from typing import Any
 
+from . import __version__ as _EVAL_GATE_VERSION
 from .attribution import render_attribution
 from .contract import (
     read_json,
@@ -124,6 +125,9 @@ def run_gate(
     head_sha: str = "unknown",
     config: dict[str, Any] | None = None,
     run_id: str | None = None,
+    harness_version: str | None = None,
+    thinking_budget: str = "n/a-offline",
+    split: str | None = None,
 ) -> dict[str, Any]:
     dataset_path = pathlib.Path(dataset_path)
     predictions_path = pathlib.Path(predictions_path)
@@ -186,6 +190,12 @@ def run_gate(
     run_meta = {
         "schema_version": "1.0.0",
         "run_id": run_id,
+        # 身份三件套（2026-12-12）：消费方 eval-verdict-rules 缺任一字段判
+        # NOT_ASSESSED。默认值只填事实：本仓版本、离线评分（无模型思考）、
+        # 数据集文件名；语义 split（dev/test）由调用方显式传 --split。
+        "harness_version": harness_version or f"eval-gate/{_EVAL_GATE_VERSION}",
+        "thinking_budget": thinking_budget,
+        "split": split or dataset_path.name,
         "created_utc": _utc_now(),
         "rules_version": GATE_RULES_SHA,
         "scorer_version": RUBRIC_SHA,
