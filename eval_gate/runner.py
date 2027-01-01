@@ -13,9 +13,18 @@ import json
 import pathlib
 from typing import Any
 
+from . import __version__ as _EVAL_GATE_VERSION
 from .attribution import render_attribution
-from .contract import (read_json, read_json_any, read_jsonl, sha256_file, sha256_text,
-                       validate_instance, write_json, write_jsonl)
+from .contract import (
+    read_json,
+    read_json_any,
+    read_jsonl,
+    sha256_file,
+    sha256_text,
+    validate_instance,
+    write_json,
+    write_jsonl,
+)
 from .errors import EvalGateError
 from .gate import DEFAULT_CONFIG, GATE_RULES_SHA, VERDICT_ORDER, config_with_defaults, evaluate
 from .rubric import RUBRIC, RUBRIC_SHA, score_records
@@ -75,12 +84,12 @@ def _check_k(candidate: list[dict[str, Any]],
     base = k_values(baseline, "基线 predictions ")
     if cand and base and cand != base:
         raise EvalGateError(
-            f"候选 pass@{sorted(cand)[0]} 与基线 pass@{sorted(base)[0]} 不能直接比较",
+            f"候选 pass@{min(cand)} 与基线 pass@{min(base)} 不能直接比较",
             hint="pass@k 随 k 单调上升；把两边都用同一个 k 重新聚合后再跑",
         )
     if cand != base:
         raise EvalGateError(
-            f"一边声明了 k={sorted(cand | base)[0]}，另一边没写 k",
+            f"一边声明了 k={min(cand | base)}，另一边没写 k",
             hint="两边都写同一个 k（或都不写），否则无法确认比较口径一致",
         )
 
@@ -116,6 +125,9 @@ def run_gate(
     head_sha: str = "unknown",
     config: dict[str, Any] | None = None,
     run_id: str | None = None,
+    harness_version: str | None = None,
+    thinking_budget: str = "n/a-offline",
+    split: str | None = None,
 ) -> dict[str, Any]:
     dataset_path = pathlib.Path(dataset_path)
     predictions_path = pathlib.Path(predictions_path)
@@ -178,6 +190,12 @@ def run_gate(
     run_meta = {
         "schema_version": "1.0.0",
         "run_id": run_id,
+        # 身份三件套（2026-12-12）：消费方 eval-verdict-rules 缺任一字段判
+        # NOT_ASSESSED。默认值只填事实：本仓版本、离线评分（无模型思考）、
+        # 数据集文件名；语义 split（dev/test）由调用方显式传 --split。
+        "harness_version": harness_version or f"eval-gate/{_EVAL_GATE_VERSION}",
+        "thinking_budget": thinking_budget,
+        "split": split or dataset_path.name,
         "created_utc": _utc_now(),
         "rules_version": GATE_RULES_SHA,
         "scorer_version": RUBRIC_SHA,

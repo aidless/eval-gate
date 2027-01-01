@@ -25,8 +25,7 @@ import json
 from typing import Any
 
 from .errors import EvalGateError
-from .stats import (alpha_to_z, ci_width, overlap_rate, paired_delta_ci,
-                    wilson_interval)
+from .stats import alpha_to_z, ci_width, overlap_rate, paired_delta_ci, wilson_interval
 
 VERDICT_ORDER = {"PASS": 0, "REVIEW": 1, "FAIL": 2, "INCOMPLETE": 3, "BLOCK": 4}
 SEVERITY = {
@@ -300,8 +299,8 @@ def evaluate(
         verdict = "REVIEW"
 
     # 证据缺失不得把既有更重结论降级（agent-reliability R10 的同一条不变量）
-    if prior_verdict in VERDICT_ORDER and missing:
-        if VERDICT_ORDER[prior_verdict] > VERDICT_ORDER[verdict]:
+    if (prior_verdict in VERDICT_ORDER and missing
+            and VERDICT_ORDER[prior_verdict] > VERDICT_ORDER[verdict]):
             verdict = prior_verdict
             gates.append({
                 "id": "G9-no-downgrade",

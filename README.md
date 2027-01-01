@@ -8,7 +8,17 @@
 ![python](https://img.shields.io/badge/python-3.10%2B-blue)
 ![deps](https://img.shields.io/badge/runtime%20dependencies-0-brightgreen)
 [![pypi](https://img.shields.io/pypi/v/eval-verdict.svg)](https://pypi.org/project/eval-verdict/)
-![status](https://img.shields.io/badge/status-v0.2.0%20pre--release-orange)
+
+## Reproduce a blocked change
+
+Run the bundled examples from a checkout with Python 3.10+. The second command independently checks the saved verdict.
+
+```bash
+python3 -m eval_gate.cli quickstart
+python3 -m eval_gate.cli verify --run-dir eval-gate-runs/quickstart/p2_regression
+```
+
+Look for `verdict=BLOCK` and `delta=-0.0729` on the regression fixture. No model requests are made.
 
 ## The argument it settles
 
@@ -263,7 +273,8 @@ Wilson 95% CI；按 family 分层的 paired bootstrap，默认 10,000 次，seed
 
 ```bash
 python3 -m pip install -r requirements.lock  # 只装 pytest / mypy（运行期仍零依赖）
-python3 -m pytest tests -q                 # 129 tests
+python3 -m pytest tests -q                 # 146 tests
+# <!-- claim:tests=149 -->
 python3 -m mypy                            # strict，0 errors
 python3 -m eval_gate.cli demo              # 10 场景，10/10
 python3 scripts/bench_100k.py              # 10 万题实测 0.95–1.02s

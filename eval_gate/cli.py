@@ -97,6 +97,9 @@ def cmd_run(args: argparse.Namespace) -> int:
         head_sha=args.head_sha,
         config=config,
         run_id=args.run_id,
+        harness_version=args.harness_version,
+        thinking_budget=args.thinking_budget,
+        split=args.split,
     )
     verdict = result["verdict"]
     print(_verdict_line(verdict))
@@ -243,7 +246,7 @@ def _run_demo(fixtures: pathlib.Path, out_root: pathlib.Path, iterations: int,
 
 def cmd_demo(args: argparse.Namespace) -> int:
     fixtures = pathlib.Path(args.fixtures).resolve() if args.fixtures else _bundled_fixtures()
-    ok, rows = _run_demo(fixtures, pathlib.Path(args.out).resolve(), args.iterations)
+    ok, _rows = _run_demo(fixtures, pathlib.Path(args.out).resolve(), args.iterations)
     print("\n每个场景的判决与证据都在 --out 目录：run.json / verdict.json / attribution.md")
     return 0 if ok else 1
 
@@ -288,6 +291,12 @@ def build_parser() -> argparse.ArgumentParser:
     run.add_argument("--changed-files", nargs="*", default=[])
     run.add_argument("--head-sha", default="unknown")
     run.add_argument("--run-id", default=None)
+    run.add_argument("--harness-version", default=None,
+                     help="harness 身份版本，写进 run.json（默认 eval-gate/<版本>）")
+    run.add_argument("--thinking-budget", default="n/a-offline",
+                     help="思考档，写进 run.json（离线评分默认 n/a-offline）")
+    run.add_argument("--split", default=None,
+                     help="数据划分标签（dev/test 等），写进 run.json（默认数据集文件名）")
     run.add_argument("--rubric", default=None,
                      help="MVP 只支持内置 rubric；自定义 rubric 预留到 v0.2")
     run.add_argument("--min-pass", type=float, default=0.80)
