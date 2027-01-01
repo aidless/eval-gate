@@ -71,14 +71,14 @@ def render_attribution(
         "",
         f"- run_id: `{verdict['run_id']}`",
         f"- 判定: **{verdict['verdict']}**（{verdict['severity']}）",
-        f"- 主指标: {verdict['primary_metric']['value']:.4f} "
+        (f"- 主指标: {verdict['primary_metric']['value']:.4f} "
         f"(95% CI {verdict['primary_metric']['ci95'][0]:.4f}–"
-        f"{verdict['primary_metric']['ci95'][1]:.4f}, n={verdict['primary_metric']['n']})",
-        f"- 基线: {verdict['baseline']['value']:.4f}；"
+        f"{verdict['primary_metric']['ci95'][1]:.4f}, n={verdict['primary_metric']['n']})"),
+        (f"- 基线: {verdict['baseline']['value']:.4f}；"
         f"delta {verdict['delta']['value']:+.4f} "
-        f"(95% CI {verdict['delta']['ci95'][0]:+.4f}–{verdict['delta']['ci95'][1]:+.4f})",
-        f"- naive 检查器: {verdict['metrics']['naive_pass_rate']:.2%} 全绿，"
-        f"与权威评分落差 {verdict['metrics']['deception_gap']:+.2%}",
+        f"(95% CI {verdict['delta']['ci95'][0]:+.4f}–{verdict['delta']['ci95'][1]:+.4f})"),
+        (f"- naive 检查器: {verdict['metrics']['naive_pass_rate']:.2%} 全绿，"
+        f"与权威评分落差 {verdict['metrics']['deception_gap']:+.2%}"),
         "",
         "## Gate 结果",
         "",

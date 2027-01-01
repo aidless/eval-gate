@@ -14,7 +14,7 @@ from math import gcd
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from eval_gate.tools import build_snapshot  # noqa: E402
+from eval_gate.tools import build_snapshot
 
 FAMILIES = [
     ("f01_order_status", "订单状态", ["订单号", "物流单号", "最新状态"]),

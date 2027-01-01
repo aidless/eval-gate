@@ -12,7 +12,7 @@ import time
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
 
-from eval_gate.gate import DEFAULT_CONFIG, evaluate  # noqa: E402
+from eval_gate.gate import DEFAULT_CONFIG, evaluate
 
 
 def make_rows(n: int, passes: int) -> list[dict]:
