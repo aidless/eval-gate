@@ -8,7 +8,17 @@
 ![python](https://img.shields.io/badge/python-3.10%2B-blue)
 ![deps](https://img.shields.io/badge/runtime%20dependencies-0-brightgreen)
 [![pypi](https://img.shields.io/pypi/v/eval-verdict.svg)](https://pypi.org/project/eval-verdict/)
-![status](https://img.shields.io/badge/status-v0.2.0%20pre--release-orange)
+
+## Reproduce a blocked change
+
+Run the bundled examples from a checkout with Python 3.10+. The second command independently checks the saved verdict.
+
+```bash
+python3 -m eval_gate.cli quickstart
+python3 -m eval_gate.cli verify --run-dir eval-gate-runs/quickstart/p2_regression
+```
+
+Look for `verdict=BLOCK` and `delta=-0.0729` on the regression fixture. No model requests are made.
 
 ## The argument it settles
 
