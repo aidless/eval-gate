@@ -20,6 +20,16 @@ python3 -m eval_gate.cli verify --run-dir eval-gate-runs/quickstart/p2_regressio
 
 Look for `verdict=BLOCK` and `delta=-0.0729` on the regression fixture. No model requests are made.
 
+### Which answers changed?
+
+```bash
+python3 -m eval_gate.changes eval-gate-runs/quickstart/p2_regression
+```
+
+The report pairs answers by ID. In the bundled example, **422 of 480** answers passed before the change and **387** passed after it. The report lists **35 regressions and 0 recoveries**. Find the first ID, `F03-005`, in `attribution.md` to inspect the missing information in the logistics answer.
+
+Use `verify` to check the saved verdict. Use `changes` to review individual transitions, including cases where recoveries cancel out regressions in the average. It rejects duplicate IDs, mismatched cohorts and non-boolean pass flags. It only reads local evidence.
+
 ## The argument it settles
 
 Same model. Same questions. One prompt changed. Pass rate goes **87.92% → 80.63%**.
